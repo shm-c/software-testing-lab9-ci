@@ -1,9 +1,11 @@
 # Software testing course: CI experiment
 
-Unit suites: lab1, lab3, lab4. API suite: lab5 on localhost:5050. UI suite: lab8 on localhost:8010, nightly/manual.
+Actual inventory: 51 unit, 22 API, 6 UI tests. Push and pull_request require 73 functional tests and the protected main branch requires test-gate. UI is nightly/manual.
 
-The initial version retains two observed specification defects so a failing CI run can be recorded. Follow-up commits fix the service return type and HALF_UP amount rule without weakening tests.
+Real failure-to-fix history: [PR #1](https://github.com/shm-c/software-testing-lab9-ci/pull/1). Both original contract failures were fixed without changing assertions. [Report](report.md), [pyramid](pyramid.md), [offline original evidence](run.log), [workflow](.github/workflows/test.yml).
 
-Sources: course-provided teaching modules and specifications; original lab1-lab8 workspace is unchanged. See pyramid.md and .github/workflows/test.yml.
+Controlled execution-stage benchmark: 1.085s sequential → 0.554s parallel (three paired measurements, one Runner; excludes dependency installation and CI queue). Full scope and raw values are in the report.
 
-CI reproduction: this branch starts with the original contract failures; the next commit fixes only implementation code.
+Teaching source: course lab modules/specifications, with added tests and CI scripts. Original course workspace and historical lab results remain unchanged. AI assistance: ChatGPT, 2026-12-03, configuration, execution support and evidence drafting. Public copy excludes student identity and credentials.
+
+Run locally with Python3.12: `python -m pip install -r ci/requirements.lock`, then `python ci/run_suite.py lab1` (also lab3/lab4/lab5). UI additionally needs `ci/requirements-ui.lock` and Playwright Chromium. Use GitHub Actions Run workflow with include_ui=true for cloud UI.

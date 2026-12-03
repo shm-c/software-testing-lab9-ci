@@ -1,0 +1,610 @@
+实验九 GitHub Actions：经核验的公开日志摘录
+只含教学测试结果、公开run URL/SHA、计时和门禁响应；完整artifact见对应Actions运行。
+
+red-pr
+{
+  "id": 47016621134,
+  "html_url": "https://github.com/shm-c/software-testing-lab9-ci/actions/runs/47016621134",
+  "head_sha": "911deadf364e27a91d5537be9b802017c3f2ed57",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "conclusion": "failure"
+}
+
+Suite lab5
+tests/test_api.py::test_list PASSED                                      [  4%]
+tests/test_api.py::test_filter[on] PASSED                                [  9%]
+tests/test_api.py::test_filter[off] PASSED                               [ 13%]
+tests/test_api.py::test_bad_status PASSED                                [ 18%]
+tests/test_api.py::test_detail PASSED                                    [ 22%]
+tests/test_api.py::test_missing_product PASSED                           [ 27%]
+tests/test_api.py::test_bad_qty[0] PASSED                                [ 31%]
+tests/test_api.py::test_bad_qty[100] PASSED                              [ 36%]
+tests/test_api.py::test_bad_qty[1.5] PASSED                              [ 40%]
+tests/test_api.py::test_bad_qty[True] PASSED                             [ 45%]
+tests/test_api.py::test_bad_qty[1] PASSED                                [ 50%]
+tests/test_api.py::test_missing_or_invalid_fields[body0] PASSED          [ 54%]
+tests/test_api.py::test_missing_or_invalid_fields[body1] PASSED          [ 59%]
+tests/test_api.py::test_missing_or_invalid_fields[body2] PASSED          [ 63%]
+tests/test_api.py::test_missing_or_invalid_fields[body3] PASSED          [ 68%]
+tests/test_api.py::test_order_roundtrip PASSED                           [ 72%]
+tests/test_api.py::test_half_up FAILED                                   [ 77%]
+tests/test_api.py::test_upper_quantity PASSED                            [ 81%]
+tests/test_api.py::test_off_shelf PASSED                                 [ 86%]
+tests/test_api.py::test_no_stock PASSED                                  [ 90%]
+tests/test_api.py::test_order_missing_product PASSED                     [ 95%]
+tests/test_api.py::test_missing_order PASSED                             [100%]
+>       assert r.json()['amount']==expected
+E       assert 0.12 == 0.13
+tests/test_api.py:87: AssertionError
+========================= 1 failed, 21 passed in 0.40s =========================
+
+Suite lab1
+tests/test_ai.py::test_ai_zero_tax PASSED                                [  5%]
+tests/test_ai.py::test_ai_upper_neighbour PASSED                         [ 10%]
+tests/test_price.py::TestApplyDiscount::test_regular PASSED              [ 15%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_zero PASSED   [ 20%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_max PASSED    [ 25%]
+tests/test_price.py::TestApplyDiscount::test_invalid_rate_over_max PASSED [ 30%]
+tests/test_price.py::TestApplyDiscount::test_invalid_amount_negative PASSED [ 35%]
+tests/test_price.py::TestApplyDiscount::test_rounding_half_up PASSED     [ 40%]
+tests/test_price.py::TestApplyDiscount::test_zero PASSED                 [ 45%]
+tests/test_price.py::TestApplyDiscount::test_negative_rate PASSED        [ 50%]
+tests/test_price.py::TestCalcTax::test_general PASSED                    [ 55%]
+tests/test_price.py::TestCalcTax::test_agri PASSED                       [ 60%]
+tests/test_price.py::TestCalcTax::test_service PASSED                    [ 65%]
+tests/test_price.py::TestCalcTax::test_unknown_category PASSED           [ 70%]
+tests/test_price.py::TestCalcTax::test_negative_amount PASSED            [ 75%]
+tests/test_price.py::TestFinalPrice::test_member_minus_five PASSED       [ 80%]
+tests/test_price.py::TestFinalPrice::test_member_not_below_zero PASSED   [ 85%]
+tests/test_price.py::TestFinalPrice::test_tax_is_on_discounted_price PASSED [ 90%]
+tests/test_strengthened.py::test_small_tax_rate_change PASSED            [ 95%]
+tests/test_strengthened.py::test_rounding_makes_order_observable PASSED  [100%]
+============================== 20 passed in 0.03s ==============================
+
+Suite lab3
+tests/test_classify.py::test_statement[95-True-True-A] PASSED            [  5%]
+tests/test_classify.py::test_statement[95-False-True-A] PASSED           [ 10%]
+tests/test_classify.py::test_statement[50-False-False-D] PASSED          [ 15%]
+tests/test_classify.py::test_invalid[-1] PASSED                          [ 21%]
+tests/test_classify.py::test_invalid[101] PASSED                         [ 26%]
+tests/test_classify.py::test_branch[95-True-False-B] PASSED              [ 31%]
+tests/test_classify.py::test_branch[80-True-False-B] PASSED              [ 36%]
+tests/test_classify.py::test_branch[65-False-True-B] PASSED              [ 42%]
+tests/test_classify.py::test_branch[0-False-False-D] PASSED              [ 47%]
+tests/test_classify.py::test_branch[100-False-False-A] PASSED            [ 52%]
+tests/test_classify.py::test_branch[90-False-False-A] PASSED             [ 57%]
+tests/test_classify.py::test_branch[89-False-False-B] PASSED             [ 63%]
+tests/test_classify.py::test_branch[75-False-False-B] PASSED             [ 68%]
+tests/test_classify.py::test_branch[74-False-False-C] PASSED             [ 73%]
+tests/test_classify.py::test_branch[60-False-False-C] PASSED             [ 78%]
+tests/test_classify.py::test_branch[59-False-False-D] PASSED             [ 84%]
+tests/test_fractional_scores.py::test_fractional_boundaries[89.9-B] PASSED [ 89%]
+tests/test_fractional_scores.py::test_fractional_boundaries[74.9-C] PASSED [ 94%]
+tests/test_fractional_scores.py::test_fractional_boundaries[59.9-D] PASSED [100%]
+============================== 19 passed in 0.04s ==============================
+
+Suite lab4
+tests/test_contract_types.py::test_total_is_float_for_integer_price FAILED [  8%]
+tests/test_order_mock.py::test_success_interaction PASSED                [ 16%]
+tests/test_order_mock.py::test_bad_qty_no_calls[0] PASSED                [ 25%]
+tests/test_order_mock.py::test_bad_qty_no_calls[-1] PASSED               [ 33%]
+tests/test_order_mock.py::test_stock_no_notification PASSED              [ 41%]
+tests/test_order_mock.py::test_timeout_no_retry PASSED                   [ 50%]
+tests/test_order_stub.py::test_success PASSED                            [ 58%]
+tests/test_order_stub.py::test_stock_failure PASSED                      [ 66%]
+tests/test_order_stub.py::test_bad_qty[0] PASSED                         [ 75%]
+tests/test_order_stub.py::test_bad_qty[-1] PASSED                        [ 83%]
+tests/test_order_stub.py::test_timeout PASSED                            [ 91%]
+tests/test_order_stub.py::test_fractional_price PASSED                   [100%]
+>       assert type(order['total']) is float, 'SPEC R6 requires total: float'
+E       AssertionError: SPEC R6 requires total: float
+E       assert <class 'int'> is float
+E        +  where <class 'int'> = type(20)
+tests/test_contract_types.py:11: AssertionError
+========================= 1 failed, 11 passed in 0.42s =========================
+api-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 5.428266057000002,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab1-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 6.040081654000005,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab3-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 4.166504421999996,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab4-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 5.773635430000002,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+
+green-cold
+{
+  "id": 47016823709,
+  "html_url": "https://github.com/shm-c/software-testing-lab9-ci/actions/runs/47016823709",
+  "head_sha": "21b066fc29e6a42c66324dc74881396365c9a5f6",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "conclusion": "success"
+}
+
+Suite lab5
+tests/test_api.py::test_list PASSED                                      [  4%]
+tests/test_api.py::test_filter[on] PASSED                                [  9%]
+tests/test_api.py::test_filter[off] PASSED                               [ 13%]
+tests/test_api.py::test_bad_status PASSED                                [ 18%]
+tests/test_api.py::test_detail PASSED                                    [ 22%]
+tests/test_api.py::test_missing_product PASSED                           [ 27%]
+tests/test_api.py::test_bad_qty[0] PASSED                                [ 31%]
+tests/test_api.py::test_bad_qty[100] PASSED                              [ 36%]
+tests/test_api.py::test_bad_qty[1.5] PASSED                              [ 40%]
+tests/test_api.py::test_bad_qty[True] PASSED                             [ 45%]
+tests/test_api.py::test_bad_qty[1] PASSED                                [ 50%]
+tests/test_api.py::test_missing_or_invalid_fields[body0] PASSED          [ 54%]
+tests/test_api.py::test_missing_or_invalid_fields[body1] PASSED          [ 59%]
+tests/test_api.py::test_missing_or_invalid_fields[body2] PASSED          [ 63%]
+tests/test_api.py::test_missing_or_invalid_fields[body3] PASSED          [ 68%]
+tests/test_api.py::test_order_roundtrip PASSED                           [ 72%]
+tests/test_api.py::test_half_up PASSED                                   [ 77%]
+tests/test_api.py::test_upper_quantity PASSED                            [ 81%]
+tests/test_api.py::test_off_shelf PASSED                                 [ 86%]
+tests/test_api.py::test_no_stock PASSED                                  [ 90%]
+tests/test_api.py::test_order_missing_product PASSED                     [ 95%]
+tests/test_api.py::test_missing_order PASSED                             [100%]
+============================== 22 passed in 0.23s ==============================
+
+Suite lab1
+tests/test_ai.py::test_ai_zero_tax PASSED                                [  5%]
+tests/test_ai.py::test_ai_upper_neighbour PASSED                         [ 10%]
+tests/test_price.py::TestApplyDiscount::test_regular PASSED              [ 15%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_zero PASSED   [ 20%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_max PASSED    [ 25%]
+tests/test_price.py::TestApplyDiscount::test_invalid_rate_over_max PASSED [ 30%]
+tests/test_price.py::TestApplyDiscount::test_invalid_amount_negative PASSED [ 35%]
+tests/test_price.py::TestApplyDiscount::test_rounding_half_up PASSED     [ 40%]
+tests/test_price.py::TestApplyDiscount::test_zero PASSED                 [ 45%]
+tests/test_price.py::TestApplyDiscount::test_negative_rate PASSED        [ 50%]
+tests/test_price.py::TestCalcTax::test_general PASSED                    [ 55%]
+tests/test_price.py::TestCalcTax::test_agri PASSED                       [ 60%]
+tests/test_price.py::TestCalcTax::test_service PASSED                    [ 65%]
+tests/test_price.py::TestCalcTax::test_unknown_category PASSED           [ 70%]
+tests/test_price.py::TestCalcTax::test_negative_amount PASSED            [ 75%]
+tests/test_price.py::TestFinalPrice::test_member_minus_five PASSED       [ 80%]
+tests/test_price.py::TestFinalPrice::test_member_not_below_zero PASSED   [ 85%]
+tests/test_price.py::TestFinalPrice::test_tax_is_on_discounted_price PASSED [ 90%]
+tests/test_strengthened.py::test_small_tax_rate_change PASSED            [ 95%]
+tests/test_strengthened.py::test_rounding_makes_order_observable PASSED  [100%]
+============================== 20 passed in 0.03s ==============================
+
+Suite lab3
+tests/test_classify.py::test_statement[95-True-True-A] PASSED            [  5%]
+tests/test_classify.py::test_statement[95-False-True-A] PASSED           [ 10%]
+tests/test_classify.py::test_statement[50-False-False-D] PASSED          [ 15%]
+tests/test_classify.py::test_invalid[-1] PASSED                          [ 21%]
+tests/test_classify.py::test_invalid[101] PASSED                         [ 26%]
+tests/test_classify.py::test_branch[95-True-False-B] PASSED              [ 31%]
+tests/test_classify.py::test_branch[80-True-False-B] PASSED              [ 36%]
+tests/test_classify.py::test_branch[65-False-True-B] PASSED              [ 42%]
+tests/test_classify.py::test_branch[0-False-False-D] PASSED              [ 47%]
+tests/test_classify.py::test_branch[100-False-False-A] PASSED            [ 52%]
+tests/test_classify.py::test_branch[90-False-False-A] PASSED             [ 57%]
+tests/test_classify.py::test_branch[89-False-False-B] PASSED             [ 63%]
+tests/test_classify.py::test_branch[75-False-False-B] PASSED             [ 68%]
+tests/test_classify.py::test_branch[74-False-False-C] PASSED             [ 73%]
+tests/test_classify.py::test_branch[60-False-False-C] PASSED             [ 78%]
+tests/test_classify.py::test_branch[59-False-False-D] PASSED             [ 84%]
+tests/test_fractional_scores.py::test_fractional_boundaries[89.9-B] PASSED [ 89%]
+tests/test_fractional_scores.py::test_fractional_boundaries[74.9-C] PASSED [ 94%]
+tests/test_fractional_scores.py::test_fractional_boundaries[59.9-D] PASSED [100%]
+============================== 19 passed in 0.03s ==============================
+
+Suite lab4
+tests/test_contract_types.py::test_total_is_float_for_integer_price PASSED [  8%]
+tests/test_order_mock.py::test_success_interaction PASSED                [ 16%]
+tests/test_order_mock.py::test_bad_qty_no_calls[0] PASSED                [ 25%]
+tests/test_order_mock.py::test_bad_qty_no_calls[-1] PASSED               [ 33%]
+tests/test_order_mock.py::test_stock_no_notification PASSED              [ 41%]
+tests/test_order_mock.py::test_timeout_no_retry PASSED                   [ 50%]
+tests/test_order_stub.py::test_success PASSED                            [ 58%]
+tests/test_order_stub.py::test_stock_failure PASSED                      [ 66%]
+tests/test_order_stub.py::test_bad_qty[0] PASSED                         [ 75%]
+tests/test_order_stub.py::test_bad_qty[-1] PASSED                        [ 83%]
+tests/test_order_stub.py::test_timeout PASSED                            [ 91%]
+tests/test_order_stub.py::test_fractional_price PASSED                   [100%]
+============================== 12 passed in 0.18s ==============================
+api-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 4.578323413000007,
+  "cache_hit": "",
+  "exit_code": 0
+}
+unit-lab1-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 3.332500638999999,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab3-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 2.8615431740000012,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab4-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 3.478732416000014,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+
+green-warm
+{
+  "id": 47016823709,
+  "html_url": "https://github.com/shm-c/software-testing-lab9-ci/actions/runs/47016823709",
+  "head_sha": "21b066fc29e6a42c66324dc74881396365c9a5f6",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "conclusion": "success"
+}
+
+Suite lab5
+tests/test_api.py::test_list PASSED                                      [  4%]
+tests/test_api.py::test_filter[on] PASSED                                [  9%]
+tests/test_api.py::test_filter[off] PASSED                               [ 13%]
+tests/test_api.py::test_bad_status PASSED                                [ 18%]
+tests/test_api.py::test_detail PASSED                                    [ 22%]
+tests/test_api.py::test_missing_product PASSED                           [ 27%]
+tests/test_api.py::test_bad_qty[0] PASSED                                [ 31%]
+tests/test_api.py::test_bad_qty[100] PASSED                              [ 36%]
+tests/test_api.py::test_bad_qty[1.5] PASSED                              [ 40%]
+tests/test_api.py::test_bad_qty[True] PASSED                             [ 45%]
+tests/test_api.py::test_bad_qty[1] PASSED                                [ 50%]
+tests/test_api.py::test_missing_or_invalid_fields[body0] PASSED          [ 54%]
+tests/test_api.py::test_missing_or_invalid_fields[body1] PASSED          [ 59%]
+tests/test_api.py::test_missing_or_invalid_fields[body2] PASSED          [ 63%]
+tests/test_api.py::test_missing_or_invalid_fields[body3] PASSED          [ 68%]
+tests/test_api.py::test_order_roundtrip PASSED                           [ 72%]
+tests/test_api.py::test_half_up PASSED                                   [ 77%]
+tests/test_api.py::test_upper_quantity PASSED                            [ 81%]
+tests/test_api.py::test_off_shelf PASSED                                 [ 86%]
+tests/test_api.py::test_no_stock PASSED                                  [ 90%]
+tests/test_api.py::test_order_missing_product PASSED                     [ 95%]
+tests/test_api.py::test_missing_order PASSED                             [100%]
+============================== 22 passed in 0.30s ==============================
+
+Suite lab1
+tests/test_ai.py::test_ai_zero_tax PASSED                                [  5%]
+tests/test_ai.py::test_ai_upper_neighbour PASSED                         [ 10%]
+tests/test_price.py::TestApplyDiscount::test_regular PASSED              [ 15%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_zero PASSED   [ 20%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_max PASSED    [ 25%]
+tests/test_price.py::TestApplyDiscount::test_invalid_rate_over_max PASSED [ 30%]
+tests/test_price.py::TestApplyDiscount::test_invalid_amount_negative PASSED [ 35%]
+tests/test_price.py::TestApplyDiscount::test_rounding_half_up PASSED     [ 40%]
+tests/test_price.py::TestApplyDiscount::test_zero PASSED                 [ 45%]
+tests/test_price.py::TestApplyDiscount::test_negative_rate PASSED        [ 50%]
+tests/test_price.py::TestCalcTax::test_general PASSED                    [ 55%]
+tests/test_price.py::TestCalcTax::test_agri PASSED                       [ 60%]
+tests/test_price.py::TestCalcTax::test_service PASSED                    [ 65%]
+tests/test_price.py::TestCalcTax::test_unknown_category PASSED           [ 70%]
+tests/test_price.py::TestCalcTax::test_negative_amount PASSED            [ 75%]
+tests/test_price.py::TestFinalPrice::test_member_minus_five PASSED       [ 80%]
+tests/test_price.py::TestFinalPrice::test_member_not_below_zero PASSED   [ 85%]
+tests/test_price.py::TestFinalPrice::test_tax_is_on_discounted_price PASSED [ 90%]
+tests/test_strengthened.py::test_small_tax_rate_change PASSED            [ 95%]
+tests/test_strengthened.py::test_rounding_makes_order_observable PASSED  [100%]
+============================== 20 passed in 0.05s ==============================
+
+Suite lab3
+tests/test_classify.py::test_statement[95-True-True-A] PASSED            [  5%]
+tests/test_classify.py::test_statement[95-False-True-A] PASSED           [ 10%]
+tests/test_classify.py::test_statement[50-False-False-D] PASSED          [ 15%]
+tests/test_classify.py::test_invalid[-1] PASSED                          [ 21%]
+tests/test_classify.py::test_invalid[101] PASSED                         [ 26%]
+tests/test_classify.py::test_branch[95-True-False-B] PASSED              [ 31%]
+tests/test_classify.py::test_branch[80-True-False-B] PASSED              [ 36%]
+tests/test_classify.py::test_branch[65-False-True-B] PASSED              [ 42%]
+tests/test_classify.py::test_branch[0-False-False-D] PASSED              [ 47%]
+tests/test_classify.py::test_branch[100-False-False-A] PASSED            [ 52%]
+tests/test_classify.py::test_branch[90-False-False-A] PASSED             [ 57%]
+tests/test_classify.py::test_branch[89-False-False-B] PASSED             [ 63%]
+tests/test_classify.py::test_branch[75-False-False-B] PASSED             [ 68%]
+tests/test_classify.py::test_branch[74-False-False-C] PASSED             [ 73%]
+tests/test_classify.py::test_branch[60-False-False-C] PASSED             [ 78%]
+tests/test_classify.py::test_branch[59-False-False-D] PASSED             [ 84%]
+tests/test_fractional_scores.py::test_fractional_boundaries[89.9-B] PASSED [ 89%]
+tests/test_fractional_scores.py::test_fractional_boundaries[74.9-C] PASSED [ 94%]
+tests/test_fractional_scores.py::test_fractional_boundaries[59.9-D] PASSED [100%]
+============================== 19 passed in 0.03s ==============================
+
+Suite lab4
+tests/test_contract_types.py::test_total_is_float_for_integer_price PASSED [  8%]
+tests/test_order_mock.py::test_success_interaction PASSED                [ 16%]
+tests/test_order_mock.py::test_bad_qty_no_calls[0] PASSED                [ 25%]
+tests/test_order_mock.py::test_bad_qty_no_calls[-1] PASSED               [ 33%]
+tests/test_order_mock.py::test_stock_no_notification PASSED              [ 41%]
+tests/test_order_mock.py::test_timeout_no_retry PASSED                   [ 50%]
+tests/test_order_stub.py::test_success PASSED                            [ 58%]
+tests/test_order_stub.py::test_stock_failure PASSED                      [ 66%]
+tests/test_order_stub.py::test_bad_qty[0] PASSED                         [ 75%]
+tests/test_order_stub.py::test_bad_qty[-1] PASSED                        [ 83%]
+tests/test_order_stub.py::test_timeout PASSED                            [ 91%]
+tests/test_order_stub.py::test_fractional_price PASSED                   [100%]
+============================== 12 passed in 0.16s ==============================
+api-2 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 4.493627660000001,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab1-2 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 6.017612810999999,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab3-2 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 4.177112562999994,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab4-2 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 3.3097995130000015,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+
+ui-manual
+{
+  "id": 47017099189,
+  "html_url": "https://github.com/shm-c/software-testing-lab9-ci/actions/runs/47017099189",
+  "head_sha": "21b066fc29e6a42c66324dc74881396365c9a5f6",
+  "event": "workflow_dispatch",
+  "run_attempt": 1,
+  "conclusion": "success"
+}
+
+Suite lab5
+tests/test_api.py::test_list PASSED                                      [  4%]
+tests/test_api.py::test_filter[on] PASSED                                [  9%]
+tests/test_api.py::test_filter[off] PASSED                               [ 13%]
+tests/test_api.py::test_bad_status PASSED                                [ 18%]
+tests/test_api.py::test_detail PASSED                                    [ 22%]
+tests/test_api.py::test_missing_product PASSED                           [ 27%]
+tests/test_api.py::test_bad_qty[0] PASSED                                [ 31%]
+tests/test_api.py::test_bad_qty[100] PASSED                              [ 36%]
+tests/test_api.py::test_bad_qty[1.5] PASSED                              [ 40%]
+tests/test_api.py::test_bad_qty[True] PASSED                             [ 45%]
+tests/test_api.py::test_bad_qty[1] PASSED                                [ 50%]
+tests/test_api.py::test_missing_or_invalid_fields[body0] PASSED          [ 54%]
+tests/test_api.py::test_missing_or_invalid_fields[body1] PASSED          [ 59%]
+tests/test_api.py::test_missing_or_invalid_fields[body2] PASSED          [ 63%]
+tests/test_api.py::test_missing_or_invalid_fields[body3] PASSED          [ 68%]
+tests/test_api.py::test_order_roundtrip PASSED                           [ 72%]
+tests/test_api.py::test_half_up PASSED                                   [ 77%]
+tests/test_api.py::test_upper_quantity PASSED                            [ 81%]
+tests/test_api.py::test_off_shelf PASSED                                 [ 86%]
+tests/test_api.py::test_no_stock PASSED                                  [ 90%]
+tests/test_api.py::test_order_missing_product PASSED                     [ 95%]
+tests/test_api.py::test_missing_order PASSED                             [100%]
+============================== 22 passed in 0.51s ==============================
+
+Suite lab8
+tests/test_ui.py::test_success PASSED                                    [ 16%]
+tests/test_ui.py::test_short_username PASSED                             [ 33%]
+tests/test_ui.py::test_short_password PASSED                             [ 50%]
+tests/test_ui.py::test_exact_boundaries PASSED                           [ 66%]
+tests/test_ui.py::test_trim_empty PASSED                                 [ 83%]
+tests/test_ui.py::test_slow_refresh PASSED                               [100%]
+============================== 6 passed in 5.26s ===============================
+
+Suite lab1
+tests/test_ai.py::test_ai_zero_tax PASSED                                [  5%]
+tests/test_ai.py::test_ai_upper_neighbour PASSED                         [ 10%]
+tests/test_price.py::TestApplyDiscount::test_regular PASSED              [ 15%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_zero PASSED   [ 20%]
+tests/test_price.py::TestApplyDiscount::test_boundary_rate_max PASSED    [ 25%]
+tests/test_price.py::TestApplyDiscount::test_invalid_rate_over_max PASSED [ 30%]
+tests/test_price.py::TestApplyDiscount::test_invalid_amount_negative PASSED [ 35%]
+tests/test_price.py::TestApplyDiscount::test_rounding_half_up PASSED     [ 40%]
+tests/test_price.py::TestApplyDiscount::test_zero PASSED                 [ 45%]
+tests/test_price.py::TestApplyDiscount::test_negative_rate PASSED        [ 50%]
+tests/test_price.py::TestCalcTax::test_general PASSED                    [ 55%]
+tests/test_price.py::TestCalcTax::test_agri PASSED                       [ 60%]
+tests/test_price.py::TestCalcTax::test_service PASSED                    [ 65%]
+tests/test_price.py::TestCalcTax::test_unknown_category PASSED           [ 70%]
+tests/test_price.py::TestCalcTax::test_negative_amount PASSED            [ 75%]
+tests/test_price.py::TestFinalPrice::test_member_minus_five PASSED       [ 80%]
+tests/test_price.py::TestFinalPrice::test_member_not_below_zero PASSED   [ 85%]
+tests/test_price.py::TestFinalPrice::test_tax_is_on_discounted_price PASSED [ 90%]
+tests/test_strengthened.py::test_small_tax_rate_change PASSED            [ 95%]
+tests/test_strengthened.py::test_rounding_makes_order_observable PASSED  [100%]
+============================== 20 passed in 0.04s ==============================
+
+Suite lab3
+tests/test_classify.py::test_statement[95-True-True-A] PASSED            [  5%]
+tests/test_classify.py::test_statement[95-False-True-A] PASSED           [ 10%]
+tests/test_classify.py::test_statement[50-False-False-D] PASSED          [ 15%]
+tests/test_classify.py::test_invalid[-1] PASSED                          [ 21%]
+tests/test_classify.py::test_invalid[101] PASSED                         [ 26%]
+tests/test_classify.py::test_branch[95-True-False-B] PASSED              [ 31%]
+tests/test_classify.py::test_branch[80-True-False-B] PASSED              [ 36%]
+tests/test_classify.py::test_branch[65-False-True-B] PASSED              [ 42%]
+tests/test_classify.py::test_branch[0-False-False-D] PASSED              [ 47%]
+tests/test_classify.py::test_branch[100-False-False-A] PASSED            [ 52%]
+tests/test_classify.py::test_branch[90-False-False-A] PASSED             [ 57%]
+tests/test_classify.py::test_branch[89-False-False-B] PASSED             [ 63%]
+tests/test_classify.py::test_branch[75-False-False-B] PASSED             [ 68%]
+tests/test_classify.py::test_branch[74-False-False-C] PASSED             [ 73%]
+tests/test_classify.py::test_branch[60-False-False-C] PASSED             [ 78%]
+tests/test_classify.py::test_branch[59-False-False-D] PASSED             [ 84%]
+tests/test_fractional_scores.py::test_fractional_boundaries[89.9-B] PASSED [ 89%]
+tests/test_fractional_scores.py::test_fractional_boundaries[74.9-C] PASSED [ 94%]
+tests/test_fractional_scores.py::test_fractional_boundaries[59.9-D] PASSED [100%]
+============================== 19 passed in 0.02s ==============================
+
+Suite lab4
+tests/test_contract_types.py::test_total_is_float_for_integer_price PASSED [  8%]
+tests/test_order_mock.py::test_success_interaction PASSED                [ 16%]
+tests/test_order_mock.py::test_bad_qty_no_calls[0] PASSED                [ 25%]
+tests/test_order_mock.py::test_bad_qty_no_calls[-1] PASSED               [ 33%]
+tests/test_order_mock.py::test_stock_no_notification PASSED              [ 41%]
+tests/test_order_mock.py::test_timeout_no_retry PASSED                   [ 50%]
+tests/test_order_stub.py::test_success PASSED                            [ 58%]
+tests/test_order_stub.py::test_stock_failure PASSED                      [ 66%]
+tests/test_order_stub.py::test_bad_qty[0] PASSED                         [ 75%]
+tests/test_order_stub.py::test_bad_qty[-1] PASSED                        [ 83%]
+tests/test_order_stub.py::test_timeout PASSED                            [ 91%]
+tests/test_order_stub.py::test_fractional_price PASSED                   [100%]
+============================== 12 passed in 0.42s ==============================
+api-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 4.260574170000005,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab1-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 3.4668699869999955,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab3-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 2.3255028210000006,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+unit-lab4-1 install.json
+{
+  "stage": "dependency-install",
+  "seconds": 5.507499436,
+  "cache_hit": "true",
+  "exit_code": 0
+}
+
+Paired benchmark original timings.json
+{
+  "scope": "same runner; suite subprocess start through finish; dependencies and CI queue excluded",
+  "suite_execution_items_per_mode": 73,
+  "rows": [
+    {
+      "round": 1,
+      "mode": "sequential",
+      "seconds": 1.406924826000008,
+      "exit_codes": {
+        "lab1": 0,
+        "lab3": 0,
+        "lab4": 0,
+        "lab5": 0
+      }
+    },
+    {
+      "round": 1,
+      "mode": "parallel",
+      "seconds": 0.5735788620000051,
+      "exit_codes": {
+        "lab1": 0,
+        "lab3": 0,
+        "lab4": 0,
+        "lab5": 0
+      }
+    },
+    {
+      "round": 2,
+      "mode": "parallel",
+      "seconds": 0.5544857550000017,
+      "exit_codes": {
+        "lab1": 0,
+        "lab3": 0,
+        "lab4": 0,
+        "lab5": 0
+      }
+    },
+    {
+      "round": 2,
+      "mode": "sequential",
+      "seconds": 1.0850877649999973,
+      "exit_codes": {
+        "lab1": 0,
+        "lab3": 0,
+        "lab4": 0,
+        "lab5": 0
+      }
+    },
+    {
+      "round": 3,
+      "mode": "sequential",
+      "seconds": 1.0631593110000068,
+      "exit_codes": {
+        "lab1": 0,
+        "lab3": 0,
+        "lab4": 0,
+        "lab5": 0
+      }
+    },
+    {
+      "round": 3,
+      "mode": "parallel",
+      "seconds": 0.540165806999994,
+      "exit_codes": {
+        "lab1": 0,
+        "lab3": 0,
+        "lab4": 0,
+        "lab5": 0
+      }
+    }
+  ],
+  "median_seconds": {
+    "sequential": 1.0850877649999973,
+    "parallel": 0.5544857550000017
+  }
+}
+
+Actual merge rejection
+{
+  "head_sha": "911deadf364e27a91d5537be9b802017c3f2ed57",
+  "mergeable_state": "blocked",
+  "http_status": 405,
+  "response": {
+    "message": "Required status check \"test-gate\" is failing.",
+    "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+    "status": "405"
+  }
+}
+
+Main required checks
+{
+  "strict": true,
+  "contexts": [
+    "test-gate"
+  ],
+  "enforce_admins": true
+}
