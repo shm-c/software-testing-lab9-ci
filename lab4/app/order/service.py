@@ -21,7 +21,7 @@ class OrderService:
             raise OrderError("qty must be positive")
         if not self.inventory.reserve(sku, qty):
             raise OrderError("out of stock")
-        total = qty * unit_price
+        total = float(qty * unit_price)
         try:
             self.notify.send(user_id, "订单已创建，金额 %.2f" % total)
         except ConnectionError:
