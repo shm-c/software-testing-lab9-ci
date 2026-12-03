@@ -1,0 +1,98 @@
+name: lab9-tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      include_ui:
+        type: boolean
+        default: false
+        description: Run browser tests as well
+  schedule:
+    - cron: '0 19 * * *'
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: unit-${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [lab1, lab3, lab4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        id: pip-cache
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-py3.12-${{ hashFiles('ci/requirements.lock') }}
+      - name: Install and measure dependencies
+        env:
+          CACHE_HIT: ${{ steps.pip-cache.outputs.cache-hit }}
+        run: python ci/install_deps.py
+      - name: Run actual unit suite
+        run: python ci/run_suite.py ${{ matrix.suite }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: artifacts/
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        id: pip-cache
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-py3.12-${{ hashFiles('ci/requirements.lock') }}
+      - name: Install and measure dependencies
+        env:
+          CACHE_HIT: ${{ steps.pip-cache.outputs.cache-hit }}
+        run: python ci/install_deps.py
+      - name: Start local API, wait for readiness, run tests, clean up
+        run: python ci/run_suite.py lab5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-${{ github.run_attempt }}
+          path: artifacts/
+  test-gate:
+    name: test-gate
+    if: always()
+    needs: [unit, api]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if a required job failed or did not run
+        env:
+          UNIT_RESULT: ${{ needs.unit.result }}
+          API_RESULT: ${{ needs.api.result }}
+        run: |
+          test "$UNIT_RESULT" = success
+          test "$API_RESULT" = success
+  ui:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.include_ui)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r ci/requirements.lock -r ci/requirements-ui.lock
+      - run: python -m playwright install --with-deps chromium
+      - run: python ci/run_suite.py lab8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-${{ github.run_attempt }}
+          path: artifacts/
